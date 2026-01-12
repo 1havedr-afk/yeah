@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Sora Video Downloader</title>
+  <meta charset="UTF-8">
+  <title>Sora Downloader</title>
+
   <style>
     body {
-      background: #0e0e0e;
-      color: #fff;
+      background: #0f0f0f;
+      color: white;
       font-family: Arial, sans-serif;
       display: flex;
       justify-content: center;
@@ -15,97 +16,80 @@
     }
 
     .box {
-      width: 480px;
-      background: #161616;
+      width: 500px;
+      background: #1a1a1a;
       padding: 20px;
       border-radius: 12px;
-      box-shadow: 0 0 20px rgba(0,0,0,0.6);
     }
 
-    h2 {
-      margin-top: 0;
-      text-align: center;
-    }
-
-    input {
+    input, button {
       width: 100%;
       padding: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       border-radius: 6px;
       border: none;
-      outline: none;
-      font-size: 14px;
     }
 
     button {
-      width: 100%;
-      padding: 10px;
       background: #3a86ff;
-      border: none;
-      border-radius: 6px;
-      color: #fff;
-      font-size: 15px;
+      color: white;
       cursor: pointer;
-      margin-bottom: 10px;
-    }
-
-    button:hover {
-      background: #2f6edb;
     }
 
     video {
       width: 100%;
-      margin-top: 12px;
-      border-radius: 8px;
+      margin-top: 10px;
       display: none;
+      border-radius: 8px;
     }
   </style>
 </head>
 <body>
 
-  <div class="box">
-    <h2>Sora Video Downloader</h2>
+<div class="box">
+  <h2>Sora Video Downloader</h2>
 
-    <input id="urlInput" type="text" placeholder="Paste Sora video URL here" />
+  <input id="url" placeholder="Paste Sora video URL here">
 
-    <button onclick="previewVideo()">Preview</button>
-    <button onclick="downloadVideo()">Download</button>
+  <button onclick="loadVideo()">Preview</button>
+  <button onclick="downloadVideo()">Download</button>
 
-    <video id="video" controls></video>
-  </div>
+  <video id="video" controls></video>
+</div>
 
-  <script>
-    function previewVideo() {
-      const url = document.getElementById("urlInput").value.trim();
-      const video = document.getElementById("video");
+<script>
+let blobUrl = null;
 
-      if (!url) {
-        alert("Paste a Sora video URL first.");
-        return;
-      }
+async function loadVideo() {
+  const url = document.getElementById("url").value.trim();
+  const video = document.getElementById("video");
 
-      video.src = url;
-      video.style.display = "block";
-      video.load();
-      video.play();
-    }
+  if (!url) return alert("Paste a Sora URL");
 
-    function downloadVideo() {
-      const url = document.getElementById("urlInput").value.trim();
+  try {
+    const res = await fetch(url);
+    const blob = await res.blob();
 
-      if (!url) {
-        alert("Paste a Sora video URL first.");
-        return;
-      }
+    blobUrl = URL.createObjectURL(blob);
+    video.src = blobUrl;
+    video.style.display = "block";
+    video.play();
+  } catch (e) {
+    alert("Failed to load video (link expired or blocked).");
+  }
+}
 
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "sora-video.mp4";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-  </script>
+function downloadVideo() {
+  if (!blobUrl) return alert("Preview first.");
+
+  const a = document.createElement("a");
+  a.href = blobUrl;
+  a.download = "sora-video.mp4";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+</script>
 
 </body>
 </html>
