@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sora Video Downloader</title>
+  <style>
+    body {
+      background: #0e0e0e;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      width: 480px;
+      background: #161616;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+
+    h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #3a86ff;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    button:hover {
+      background: #2f6edb;
+    }
+
+    video {
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Sora Video Downloader</h2>
+
+    <input id="urlInput" type="text" placeholder="Paste Sora video URL here" />
+
+    <button onclick="previewVideo()">Preview</button>
+    <button onclick="downloadVideo()">Download</button>
+
+    <video id="video" controls></video>
+  </div>
+
+  <script>
+    function previewVideo() {
+      const url = document.getElementById("urlInput").value.trim();
+      const video = document.getElementById("video");
+
+      if (!url) {
+        alert("Paste a Sora video URL first.");
+        return;
+      }
+
+      video.src = url;
+      video.style.display = "block";
+      video.load();
+      video.play();
+    }
+
+    function downloadVideo() {
+      const url = document.getElementById("urlInput").value.trim();
+
+      if (!url) {
+        alert("Paste a Sora video URL first.");
+        return;
+      }
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sora-video.mp4";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  </script>
+
+</body>
+</html>
